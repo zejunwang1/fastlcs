@@ -181,7 +181,7 @@ code_t lcs_len(const T* a, code_t n, const T* b, code_t m) {
     }
   }
   temp = *dp + prefix + suffix;
-  free(dp); dp = 0;
+  free(dp);
   return temp;
 }
 
@@ -235,7 +235,7 @@ code_t lcs_len_map(const T* a, code_t n, const T* b, code_t m) {
       ++iter;
     }
   }
-  free(s); s = 0;
+  free(s);
   return prefix + suffix + k;
 }
 
@@ -292,7 +292,7 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
       result.push_back({prefix + n, prefix + m, suffix});
     // deallocate memory
     for (code_t i = 0; i <= n; ++i) free(dp[i]);
-    free(dp); dp = 0;
+    free(dp);
     return result; 
   }
   result.reserve(len + 2);
@@ -321,7 +321,7 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
     result.push_back({prefix + n, prefix + m, suffix});
   // deallocate memory
   for (code_t i = 0; i <= n; ++i) free(dp[i]);
-  free(dp); dp = 0;
+  free(dp);
   return result;
 }
 
@@ -432,9 +432,9 @@ std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
     if (suffix > 0)
       result.push_back({prefix + n, prefix + m, suffix});
     // deallocate memory
-    free(left); left = 0;
-    free(right);  right = 0;
-    free(match);  match = 0;
+    free(left);
+    free(right);
+    free(match);
     return result;
   }
   result.reserve((num >> 1) + 2);
@@ -456,9 +456,9 @@ std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
   if (suffix > 0)
     result.push_back({prefix + n, prefix + m, suffix});
   // deallocate memory
-  free(left); left = 0;
-  free(right); right = 0;
-  free(match); match = 0;
+  free(left);
+  free(right);
+  free(match);
   return result;
 }
 
@@ -588,7 +588,7 @@ std::vector<seq> lcs_myers(const T* a, code_t n, const T* b, code_t m) {
     err(__FILE__, __LINE__, "memory reallocation failed\n");
   int* up = down + c;
   shortest_edit_script<T>(a, 0, n, b, 0, m, down, up, result);
-  free(down); down = 0; up = 0;
+  free(down);
   return result;
 }
 
@@ -619,7 +619,7 @@ seq find_longest_match(const T* a, code_t n, const T* b, code_t m) {
         dp[j] = 0;
     }
   }
-  free(dp); dp = 0;
+  free(dp);
   return {x, y, len};
 }
 
@@ -694,7 +694,7 @@ code_t edit_distance(const T* a, code_t n, const T* b, code_t m) {
     }
   }
   cost = dp[m];
-  free(dp); dp = 0;
+  free(dp);
   return cost;
 }
 
@@ -760,8 +760,8 @@ int edit_distance_k(const T* a, int n, const T* b, int m, int k) {
       next_row[row_index] = t;
     }
   } while (next_row[condition_row] < n && i <= k);
-  free(current_row); current_row = 0;
-  free(next_row); next_row = 0;
+  free(current_row);
+  free(next_row);
   return i - 1;
 }
 
