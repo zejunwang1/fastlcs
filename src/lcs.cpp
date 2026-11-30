@@ -49,7 +49,7 @@ std::vector<seq> strlcs_dp(const char* a, code_t alen, const char* b, code_t ble
   code_t* bcodes = acodes + alen;
   code_t n = decode(a, alen, acodes);
   code_t m = decode(b, blen, bcodes);
-  std::vector<seq> result = std::move(lcs_dp<code_t>(acodes, n, bcodes, m));
+  std::vector<seq> result = lcs_dp<code_t>(acodes, n, bcodes, m);
   free(acodes); acodes = 0; bcodes = 0;
   return result;
 }
@@ -65,7 +65,7 @@ std::vector<seq> strlcs_hirschberg(const char* a, code_t alen, const char* b, co
   code_t* bcodes = acodes + alen;
   code_t n = decode(a, alen, acodes);
   code_t m = decode(b, blen, bcodes);
-  std::vector<seq> result = std::move(lcs_hirschberg<code_t>(acodes, n, bcodes, m));
+  std::vector<seq> result = lcs_hirschberg<code_t>(acodes, n, bcodes, m);
   free(acodes); acodes = 0; bcodes = 0;
   return result;
 }
@@ -81,7 +81,7 @@ std::vector<seq> strlcs_myers(const char* a, code_t alen, const char* b, code_t 
   code_t* bcodes = acodes + alen;
   code_t n = decode(a, alen, acodes);
   code_t m = decode(b, blen, bcodes);
-  std::vector<seq> result = std::move(lcs_myers<code_t>(acodes, n, bcodes, m)); 
+  std::vector<seq> result = lcs_myers<code_t>(acodes, n, bcodes, m); 
   free(acodes); acodes = 0; bcodes = 0;
   return result;
 }

@@ -389,7 +389,7 @@ void hirschberg_recursive(
 template <typename T>
 std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
   if (n < m) {
-    std::vector<seq> result = std::move(lcs_hirschberg<T>(b, m, a, n));
+    std::vector<seq> result = lcs_hirschberg<T>(b, m, a, n);
     for (auto& t : result)
       std::swap(std::get<0>(t), std::get<1>(t));
     return result;
