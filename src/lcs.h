@@ -475,14 +475,14 @@ void snake(
   if (n > m) {
     auto p = std::search(a + a_start, a + a_end, b + b_start, b + b_end);
     if (p - a < a_end) {
-      result.push_back({p - a, b_start, m});
+      result.push_back({static_cast<code_t>(p - a), b_start, static_cast<code_t>(m)});
       return;
     }
     if (m == 1) return;
   } else {
     auto p = std::search(b + b_start, b + b_end, a + a_start, a + a_end);
     if (p - b < b_end) {
-      result.push_back({a_start, p - b, n});
+      result.push_back({a_start, static_cast<code_t>(p - b), static_cast<code_t>(n)});
       return;
     }
     if (n == 1) return;
