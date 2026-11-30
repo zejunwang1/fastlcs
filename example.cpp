@@ -20,24 +20,24 @@ int main() {
   auto res_dp = strlcs_dp(s1, s2);
   cout << "LCS location information by lcs_dp:\n";
   for (auto& t : res_dp)
-    cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+    cout << t.a << " " << t.b << " " << t.l << '\n';
  
   // lcs_hirschberg
   auto res_hirschberg = strlcs_hirschberg(s1, s2);
   cout << "LCS location information by lcs_hirschberg:\n";
   for (auto& t : res_hirschberg)
-    cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+    cout << t.a << " " << t.b << " " << t.l << '\n';
 
   // lcs_myers
   auto res_myers = strlcs_myers(s1, s2);
   cout << "LCS location information by lcs_myers:\n";
   for (auto& t : res_myers)
-    cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+    cout << t.a << " " << t.b << " " << t.l << '\n';
   
   // longest_match or longest_match_diag
   auto t = longest_match(s1, s2); // auto t = lcsubstr_diag(s1, s2);
   cout << "LCS substring information by longest_match:\n";
-  cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+  cout << t.a << " " << t.b << " " << t.l << '\n';
   
   // edit_distance
   code_t distance = str_edit_distance(s1, s2);

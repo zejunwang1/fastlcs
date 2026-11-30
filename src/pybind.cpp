@@ -18,6 +18,12 @@ PYBIND11_MAKE_OPAQUE(POS);
 
 PYBIND11_MODULE(fastlcs, m) {
   m.doc() = "An effective tool for solving LCS problems.";
+  
+  py::class_<lcs::seq>(m, "seq")
+    .def(py::init<>())
+    .def_readwrite("a", &lcs::seq::a)
+    .def_readwrite("b", &lcs::seq::b)
+    .def_readwrite("l", &lcs::seq::l);
 
   py::bind_vector<POS>(m, "POS");
   m.def("lcs_len", &lcs::lcs_len<wchar_t>);

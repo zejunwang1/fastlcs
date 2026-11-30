@@ -23,7 +23,7 @@ namespace lcs {
 typedef unsigned char byte_t;
 typedef unsigned int  code_t;
 
-using seq = std::tuple<code_t, code_t, code_t>;
+struct seq { code_t a, b, l; };
 
 code_t strlcs_len(const char* a, code_t alen, const char* b, code_t blen);
 
@@ -213,7 +213,7 @@ code_t lcs_len_map(const T* a, code_t n, const T* b, code_t m) {
   for (code_t i = 0; i < m; ++i) {
     key = b[i];
     if (ska_map.count(key))
-      ska_map[key].emplace_back(i);
+      ska_map[key].push_back(i);
     else
       ska_map[key] = { i };
   }
@@ -258,10 +258,10 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
     --m;
   }
   if (prefix > 0)
-    result.emplace_back(0, 0, prefix);
+    result.push_back({0, 0, prefix});
   if (n == 0 || m == 0) {
     if (suffix > 0)
-      result.emplace_back(prefix + n, prefix + m, suffix);
+      result.push_back({prefix + n, prefix + m, suffix});
     return result;
   }
   // Dynamic Programming
@@ -289,7 +289,7 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
   code_t len = **dp;
   if (len == 0) {
     if (suffix > 0)
-      result.emplace_back(prefix + n, prefix + m, suffix);
+      result.push_back({prefix + n, prefix + m, suffix});
     // deallocate memory
     for (code_t i = 0; i <= n; ++i) free(dp[i]);
     free(dp); dp = 0;
@@ -307,7 +307,7 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
     }
     else {
       if (x != n) {
-        result.emplace_back(prefix + x, prefix + y, len);
+        result.push_back({prefix + x, prefix + y, len});
         len = 0;
         x = n;
       }
@@ -316,9 +316,9 @@ std::vector<seq> lcs_dp(const T* a, code_t n, const T* b, code_t m) {
     }
   }
   if (len)
-    result.emplace_back(prefix + x, prefix + y, len);
+    result.push_back({prefix + x, prefix + y, len});
   if (suffix > 0)
-    result.emplace_back(prefix + n, prefix + m, suffix);
+    result.push_back({prefix + n, prefix + m, suffix});
   // deallocate memory
   for (code_t i = 0; i <= n; ++i) free(dp[i]);
   free(dp); dp = 0;
@@ -389,9 +389,9 @@ void hirschberg_recursive(
 template <typename T>
 std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
   if (n < m) {
-    std::vector<seq> result = std::move(lcs_hirschberg<T>(b, m, a, n));
+    std::vector<seq> result = lcs_hirschberg<T>(b, m, a, n);
     for (auto& t : result)
-      std::swap(std::get<0>(t), std::get<1>(t));
+      std::swap(t.a, t.b);
     return result;
   }
   std::vector<seq> result;
@@ -411,10 +411,10 @@ std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
     --m;
   }
   if (prefix > 0)
-    result.emplace_back(0, 0, prefix);
+    result.push_back({0, 0, prefix});
   if (m == 0) {
     if (suffix > 0)
-      result.emplace_back(prefix + n, prefix + m, suffix);
+      result.push_back({prefix + n, prefix + m, suffix});
     return result;
   }
   code_t num = 0;
@@ -430,7 +430,7 @@ std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
   hirschberg_recursive<T>(a, 0, n, b, 0, m, left, right, match, num);
   if (num == 0) {
     if (suffix > 0)
-      result.emplace_back(prefix + n, prefix + m, suffix);
+      result.push_back({prefix + n, prefix + m, suffix});
     // deallocate memory
     free(left); left = 0;
     free(right);  right = 0;
@@ -446,15 +446,15 @@ std::vector<seq> lcs_hirschberg(const T* a, code_t n, const T* b, code_t m) {
       ++y2;
       continue;
     }
-    result.emplace_back(prefix + x1, prefix + y1, x2 - x1);
+    result.push_back({prefix + x1, prefix + y1, x2 - x1});
     x1 = match[i];
     y1 = match[i + 1];
     x2 = x1 + 1;
     y2 = y1 + 1;
   }
-  result.emplace_back(prefix + x1, prefix + y1, x2 - x1);
+  result.push_back({prefix + x1, prefix + y1, x2 - x1});
   if (suffix > 0)
-    result.emplace_back(prefix + n, prefix + m, suffix);
+    result.push_back({prefix + n, prefix + m, suffix});
   // deallocate memory
   free(left); left = 0;
   free(right); right = 0;
@@ -475,14 +475,14 @@ void snake(
   if (n > m) {
     auto p = std::search(a + a_start, a + a_end, b + b_start, b + b_end);
     if (p - a < a_end) {
-      result.emplace_back(p - a, b_start, m);
+      result.push_back({p - a, b_start, m});
       return;
     }
     if (m == 1) return;
   } else {
     auto p = std::search(b + b_start, b + b_end, a + a_start, a + a_end);
     if (p - b < b_end) {
-      result.emplace_back(a_start, p - b, n);
+      result.push_back({a_start, p - b, n});
       return;
     }
     if (n == 1) return;
@@ -571,11 +571,11 @@ void shortest_edit_script(
   }
   code_t n = a_start - start;
   if (n)  
-    result.emplace_back(start, b_start - n, n);
+    result.push_back({start, b_start - n, n});
   snake<T>(a, a_start, a_end, b, b_start, b_end, down, up, result);
   n = end - a_end;
   if (n)
-    result.emplace_back(a_end, b_end, n);
+    result.push_back({a_end, b_end, n});
 }
 
 template <typename T>
@@ -596,7 +596,7 @@ template <typename T>
 seq find_longest_match(const T* a, code_t n, const T* b, code_t m) {
   if (n < m) {
     seq result = find_longest_match<T>(b, m, a, n);
-    std::swap(std::get<0>(result), std::get<1>(result));
+    std::swap(result.a, result.b);
     return result;
   }
   if (m == 0)

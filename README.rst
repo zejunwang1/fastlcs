@@ -92,24 +92,24 @@ C++
      auto res_dp = strlcs_dp(s1, s2);
      cout << "LCS location information by lcs_dp:\n";
      for (auto& t : res_dp)
-       cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+       cout << t.a << " " << t.b << " " << t.l << '\n';
     
      // lcs_hirschberg
      auto res_hirschberg = strlcs_hirschberg(s1, s2);
      cout << "LCS location information by lcs_hirschberg:\n";
      for (auto& t : res_hirschberg)
-       cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+       cout << t.a << " " << t.b << " " << t.l << '\n';
 
      // lcs_myers
      auto res_myers = strlcs_myers(s1, s2);
      cout << "LCS location information by lcs_myers:\n";
      for (auto& t : res_myers)
-       cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+       cout << t.a << " " << t.b << " " << t.l << '\n';
      
      // longest_match or longest_match_diag
      auto t = longest_match(s1, s2); // auto t = lcsubstr_diag(s1, s2);
      cout << "LCS substring information by longest_match:\n";
-     cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+     cout << t.a << " " << t.b << " " << t.l << '\n';
      
      // edit_distance
      code_t distance = str_edit_distance(s1, s2);
@@ -200,22 +200,22 @@ example
    print("LCS location information by lcs_dp:")
    pos = lcs_dp(s1, len(s1), s2, len(s2))
    for instance in pos:
-       print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+       print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
    print("LCS location information by lcs_hirschberg:")
    pos = lcs_hirschberg(s1, len(s1), s2, len(s2))
    for instance in pos:
-       print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+       print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
    print("LCS location information by lcs_myers:")
    pos = lcs_myers(s1, len(s1), s2, len(s2))
    for instance in pos:
-       print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+       print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
    print("LCS substring information by longest_match:")
    pos = longest_match(s1, len(s1), s2, len(s2)) 
    # pos = longest_match_diag(s1, len(s1), s2, len(s2))
-   print("{}\t{}\t{}".format(pos[0], pos[1], pos[2]))
+   print("{}\t{}\t{}".format(pos.a, pos.b, pos.l))
 
    print("Levenshtein distance: ", edit_distance(s1, len(s1), s2, len(s2)))
    print("Levenshtein distance with k-bounded (k = 40): ", 
@@ -228,29 +228,29 @@ example
    LCS length by lcs_len:  52
    LCS length by lcs_len_map:  52
    LCS location information by lcs_dp:
-   0   0   2
-   9   3   38
-   61  42  8
-   69  52  1
-   70  65  2
-   78  74  1
+   0    0    2
+   9    3    38
+   61    42    8
+   69    52    1
+   70    65    2
+   78    74    1
    LCS location information by lcs_hirschberg:
-   0   0   2
-   9   3   37
-   47  40  1
-   61  42  8
-   70  52  1
-   72  54  2
-   78  74  1
+   0    0    2
+   9    3    37
+   47    40    1
+   61    42    8
+   70    52    1
+   72    54    2
+   78    74    1
    LCS location information by lcs_myers:
-   0   0   2
-   9   3   38
-   61  42  8
-   70  52  1
-   72  54  2
-   78  74  1
+   0    0    2
+   9    3    38
+   61    42    8
+   70    52    1
+   72    54    2
+   78    74    1
    LCS substring information by longest_match:
-   9   3   38
+   9    3    38
    Levenshtein distance:  38
    Levenshtein distance with k-bounded (k = 40):  38
    Levenshtein distance with k-bounded (k = 20):  20

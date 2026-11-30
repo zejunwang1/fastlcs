@@ -14,22 +14,22 @@ print("LCS length by lcs_len_map: ", lcs_len_map(s1, len(s1), s2, len(s2)))
 print("LCS location information by lcs_dp:")
 pos = lcs_dp(s1, len(s1), s2, len(s2))
 for instance in pos:
-    print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+    print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
 print("LCS location information by lcs_hirschberg:")
 pos = lcs_hirschberg(s1, len(s1), s2, len(s2))
 for instance in pos:
-    print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+    print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
 print("LCS location information by lcs_myers:")
 pos = lcs_myers(s1, len(s1), s2, len(s2))
 for instance in pos:
-    print("{}\t{}\t{}".format(instance[0], instance[1], instance[2]))
+    print("{}\t{}\t{}".format(instance.a, instance.b, instance.l))
 
 print("LCS substring information by longest_match:")
 pos = longest_match(s1, len(s1), s2, len(s2)) 
 # pos = longest_match_diag(s1, len(s1), s2, len(s2))
-print("{}\t{}\t{}".format(pos[0], pos[1], pos[2]))
+print("{}\t{}\t{}".format(pos.a, pos.b, pos.l))
 
 print("Levenshtein distance: ", edit_distance(s1, len(s1), s2, len(s2)))
 print("Levenshtein distance with k-bounded (k = 40): ", 
