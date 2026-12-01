@@ -72,7 +72,7 @@ int main() {
     cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
   
   // longest_match or longest_match_diag
-  auto t = longest_match(s1, s2); // auto t = lcsubstr_diag(s1, s2);
+  auto t = longest_match(s1, s2); // auto t = longest_match_diag(s1, s2);
   cout << "LCS substring information by longest_match:\n";
   cout << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
   
