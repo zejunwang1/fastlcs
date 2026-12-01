@@ -7,6 +7,8 @@
  */
 
 #include <pybind11/pybind11.h>
+#include <pybind11/stl_bind.h>
+#include <pybind11/stl.h>
 #include <pybind11/numpy.h>
 #include <lcs.h>
 
@@ -17,7 +19,8 @@ PYBIND11_MAKE_OPAQUE(POS);
 
 py::array_t<int> tuple_vec_to_numpy(const POS& vec) {
   const py::ssize_t n = static_cast<py::ssize_t>(vec.size());
-  py::array_t<int> arr(py::array::ShapeContainer{n, 3});
+  const py::ssize_t cols = 3;
+  py::array_t<int> arr(py::array::ShapeContainer{n, cols});
   int* out = arr.mutable_data();
   for (py::ssize_t i = 0; i < n; ++i) {
     out[i * 3 + 0] = std::get<0>(vec[i]);
