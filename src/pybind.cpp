@@ -15,7 +15,6 @@
 namespace py = pybind11;
 
 using POS = std::vector<lcs::seq>;
-PYBIND11_MAKE_OPAQUE(POS);
 
 py::array_t<int> tuple_vec_to_numpy(const POS& vec) {
   const py::ssize_t n = static_cast<py::ssize_t>(vec.size());
@@ -33,7 +32,6 @@ py::array_t<int> tuple_vec_to_numpy(const POS& vec) {
 PYBIND11_MODULE(fastlcs, m) {
   m.doc() = "An effective tool for solving LCS problems.";
 
-  py::bind_vector<POS>(m, "POS");
   m.def("lcs_len", &lcs::lcs_len<wchar_t>);
   m.def("lcs_len_map", &lcs::lcs_len_map<wchar_t>);
   m.def(
