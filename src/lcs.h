@@ -627,16 +627,16 @@ template <typename T>
 seq find_longest_match_diag(const T* a, code_t n, const T* b, code_t m) {
   if (n == 0 || m == 0)
     return {0, 0, 0};
-  code_t k1, k2, x = 0, y = 0, len = 0, temp = 0;
+  code_t k1, k2, x = 0, y = 0, len = 0, longest = 0;
   for (code_t i = 0; i < n; ++i) {
     // Reduce some unnecessary comparisons
-    if (m == len || n <= i + len)
+    if (m <= longest || n <= i + longest)
       break;
     k1 = i; k2 = 0; len = 0;
     while (k1 < n && k2 < m) {
       if (a[k1] == b[k2]) {
         ++len;
-        if (len > temp) { x = k1; y = k2; temp = len; }
+        if (longest < len) { x = k1; y = k2; longest = len; }
       } else  
         len = 0;
       ++k1; ++k2;
@@ -644,19 +644,19 @@ seq find_longest_match_diag(const T* a, code_t n, const T* b, code_t m) {
   }
   for (code_t j = 1; j < m; ++j) {
     // Reduce some unnecessary comparisons
-    if (n == len || m <= j + len)
+    if (n <= longest || m <= j + longest)
       break;
     k1 = 0; k2 = j; len = 0;
     while (k1 < n && k2 < m) {
       if (a[k1] == b[k2]) {
         ++len;
-        if (len > temp) { x = k1; y = k2; temp = len; }
+        if (longest < len) { x = k1; y = k2; longest = len; }
       } else
         len = 0;
       ++k1; ++k2;
     }
   }
-  return {x + 1 - len, y + 1 - len, len};
+  return {x + 1 - longest, y + 1 - longest, longest};
 }
 
 template <typename T>
