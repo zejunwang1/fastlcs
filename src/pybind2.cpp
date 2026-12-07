@@ -17,6 +17,12 @@ using POS = std::vector<lcs::seq>;
 
 PYBIND11_MODULE(fastlcs, m) {
   m.doc() = "An effective tool for solving LCS problems.";
+
+  py::class_<lcs::seq>(m, "seq")
+    .def(py::init<>())
+    .def_readwrite("a", &lcs::seq::a)
+    .def_readwrite("b", &lcs::seq::b)
+    .def_readwrite("l", &lcs::seq::l);
  
   PYBIND11_NUMPY_DTYPE(lcs::seq, a, b, l);
 
