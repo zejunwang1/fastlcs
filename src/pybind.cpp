@@ -19,10 +19,10 @@ py::array_t<int> tuple_vec_to_numpy(const POS& vec) {
   const py::ssize_t cols = 3;
   py::array_t<int> arr(py::array::ShapeContainer{rows, cols});
   int* p = arr.mutable_data();
-  for (py::ssize_t i = 0; i < rows; ++i) {
-    p[i * 3 + 0] = std::get<0>(vec[i]);
-    p[i * 3 + 1] = std::get<1>(vec[i]);
-    p[i * 3 + 2] = std::get<2>(vec[i]);
+  for (const auto& t : vec) {
+    *p++ = std::get<0>(t);
+    *p++ = std::get<1>(t);
+    *p++ = std::get<2>(t);
   }
   return arr;
 }
