@@ -7,8 +7,6 @@
  */
 
 #include <pybind11/pybind11.h>
-#include <pybind11/stl_bind.h>
-#include <pybind11/stl.h>
 #include <pybind11/numpy.h>
 #include <lcs.h>
 
@@ -17,14 +15,14 @@ namespace py = pybind11;
 using POS = std::vector<lcs::seq>;
 
 py::array_t<int> tuple_vec_to_numpy(const POS& vec) {
-  const py::ssize_t n = static_cast<py::ssize_t>(vec.size());
+  const py::ssize_t rows = static_cast<py::ssize_t>(vec.size());
   const py::ssize_t cols = 3;
-  py::array_t<int> arr(py::array::ShapeContainer{n, cols});
-  int* out = arr.mutable_data();
-  for (py::ssize_t i = 0; i < n; ++i) {
-    out[i * 3 + 0] = std::get<0>(vec[i]);
-    out[i * 3 + 1] = std::get<1>(vec[i]);
-    out[i * 3 + 2] = std::get<2>(vec[i]);
+  py::array_t<int> arr(py::array::ShapeContainer{rows, cols});
+  int* p = arr.mutable_data();
+  for (py::ssize_t i = 0; i < rows; ++i) {
+    p[i * 3 + 0] = std::get<0>(vec[i]);
+    p[i * 3 + 1] = std::get<1>(vec[i]);
+    p[i * 3 + 2] = std::get<2>(vec[i]);
   }
   return arr;
 }
@@ -55,8 +53,30 @@ PYBIND11_MODULE(fastlcs, m) {
       return tuple_vec_to_numpy(result);
     }
   );
-  m.def("longest_match", &lcs::find_longest_match<wchar_t>);
-  m.def("longest_match_diag", &lcs::find_longest_match_diag<wchar_t>);
+  m.def(
+    "longest_match",
+    [](const wchar_t* a, lcs::code_t n, const wchar_t* b, lcs::code_t m) {
+      auto result = lcs::find_longest_match<wchar_t>(a, n, b, m);
+      py::array_t<int> arr(3);
+      int* p = arr.mutable_data();
+      p[0] = std::get<0>(result);
+      p[1] = std::get<1>(result);
+      p[2] = std::get<2>(result);
+      return arr;
+    }
+  ); 
+  m.def(
+    "longest_match_diag",
+    [](const wchar_t* a, lcs::code_t n, const wchar_t* b, lcs::code_t m) {
+      auto result = lcs::find_longest_match_diag<wchar_t>(a, n, b, m);
+      py::array_t<int> arr(3);
+      int* p = arr.mutable_data();
+      p[0] = std::get<0>(result);
+      p[1] = std::get<1>(result);
+      p[2] = std::get<2>(result);
+      return arr;
+    }
+  ); 
   m.def("edit_distance", &lcs::edit_distance<wchar_t>);
   m.def("edit_distance_k", &lcs::edit_distance_k<wchar_t>);
 }
